@@ -88,7 +88,7 @@
         @endforelse
     </tbody>
 </table>
-    <script src="{{ asset('public-interactive.js?v=6') }}"></script>
+    <script src="{{ asset('public-interactive.js?v=8') }}"></script>
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
