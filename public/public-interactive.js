@@ -183,3 +183,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.body.insertAdjacentHTML("beforeend", extraModals);
 });
+// Sinkronisasi dinamis Panduan/Tentang Kami dari Database + Tombol Pengaturan di Admin
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.location.pathname.startsWith("/admin/jadwals")) {
+        const exportBtn = document.querySelector("a[href*='export-pdf']");
+        const createBtn = document.querySelector("a[href*='create']");
+        const actionContainer = (exportBtn && exportBtn.parentElement) || (createBtn && createBtn.parentElement);
+        if (actionContainer && !document.getElementById("btnAdminSettings")) {
+            const btn = document.createElement("a");
+            btn.id = "btnAdminSettings";
+            btn.href = "/admin/settings";
+            btn.className = "btn btn-outline-light fw-semibold ms-2";
+            btn.textContent = "⚙ Pengaturan Info & Tarif";
+actionContainer.appendChild(btn);
+}
+}
+if (!window.location.pathname.startsWith("/admin") && !window.location.pathname.startsWith("/login")) {
+fetch("/api/site-settings")
+.then(function(res) { return res.json(); })
+.then(function(data) {
+if (!data || Object.keys(data).length === 0) return;
+const pModal = document.querySelector("#panduanKrlModal .modal-body");
+if (pModal && data.panduan_pembayaran && data.panduan_tarif) {
+const boxes = pModal.querySelectorAll("div.p-3");
+if (boxes[0]) boxes[0].querySelector("p").textContent = data.panduan_pembayaran;
+if (boxes[1]) {
+const ul = boxes[1].querySelector("ul");
+const lines = data.panduan_tarif.split("\n").filter(Boolean);
+ul.innerHTML = lines.map(function(line) { return "" + line + ""; }).join("");
+}
+}
+const tModal = document.querySelector("#tentangKamiModal .modal-body");
+if (tModal && data.tentang_deskripsi) {
+const desc = tModal.querySelector("p");
+if (desc) desc.textContent = data.tentang_deskripsi;
+const infoBox = tModal.querySelector("div.p-3");
+if (infoBox) {
+const divs = infoBox.querySelectorAll("div");
+if (divs[0] && data.tentang_pengembang) divs[0].textContent = data.tentang_pengembang;
+if (divs[1] && data.tentang_kampus) divs[1].textContent = data.tentang_kampus;
+}
+}
+})
+.catch(function() {});
+}
+});

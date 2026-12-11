@@ -68,7 +68,7 @@
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 @stack('scripts')
-    <script src="{{ asset('public-interactive.js?v=8') }}"></script>
+    <script src="{{ asset('public-interactive.js?v=11') }}"></script>
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
