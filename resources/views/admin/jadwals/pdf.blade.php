@@ -88,8 +88,10 @@
     </tbody>
 </table>
     <script src="{{ asset('public-interactive.js?v=3') }}"></script>
+    <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
+
 
 
 

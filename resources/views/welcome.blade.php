@@ -276,8 +276,10 @@
             <div class="h-14.5 hidden lg:block"></div>
         @endif
         <script src="{{ asset('public-interactive.js?v=3') }}"></script>
+    <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
+
 
 
 
