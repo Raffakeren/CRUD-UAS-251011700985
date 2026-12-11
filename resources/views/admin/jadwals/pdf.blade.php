@@ -22,7 +22,7 @@
         .page:after { content: counter(page); }
     </style>
     <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('public-interactive.css?v=6') }}">
+    <link rel="stylesheet" href="{{ asset('public-interactive.css?v=7') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon-krl.png?v=2') }}">
 </head>
 <body>

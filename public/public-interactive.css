@@ -3,6 +3,7 @@
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
     margin-bottom: 0 !important;
+    overflow: hidden;
 }
 .jadwal-card-clickable:hover {
     transform: translateY(-4px);
@@ -19,17 +20,31 @@
         grid-template-columns: 1fr;
     }
 }
-/* Rapikan tata letak foto & info di dalam kartu grid 2 kolom */
-.jadwal-horizontal-grid .jadwal-card-clickable .row {
+/* Tampilkan gambar kereta penuh tanpa terpotong */
+.jadwal-horizontal-grid .jadwal-card-clickable > .row {
     flex-direction: column !important;
 }
-.jadwal-horizontal-grid .jadwal-card-clickable .row > div {
+.jadwal-horizontal-grid .jadwal-card-clickable > .row > div {
     width: 100% !important;
     max-width: 100% !important;
 }
 .jadwal-horizontal-grid .jadwal-card-clickable img {
     width: 100% !important;
-    height: 185px !important;
-    object-fit: cover !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+    background-color: #202734 !important;
     border-radius: 12px 12px 0 0 !important;
+}
+/* Sejajarkan info Berangkat, Tiba, Tarif, Peron ke samping agar kartu padat & rapi */
+.jadwal-horizontal-grid .jadwal-card-clickable .card-body .row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+}
+.jadwal-horizontal-grid .jadwal-card-clickable .card-body .row > div {
+    width: 50% !important;
+    max-width: 50% !important;
+    margin-bottom: 0.5rem !important;
 }
