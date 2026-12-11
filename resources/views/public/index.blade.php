@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 @section('title', 'Papan Jadwal KRL')
 
 @section('content')
@@ -97,6 +97,24 @@
         </div>
     @endforelse
 </div>
+
+    @if(method_exists($jadwals, 'links'))
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-3 border-top border-secondary gap-3">
+            <div style="color: #E0F8C7; font-size: 0.9rem;">
+                Menampilkan <strong>{{ $jadwals->firstItem() ?? 0 }}</strong> - <strong>{{ $jadwals->lastItem() ?? 0 }}</strong> dari total <strong>{{ $jadwals->total() }}</strong> jadwal (24 Jam)
+            </div>
+            <div class="krl-pagination">
+                {{ $jadwals->links('pagination::bootstrap-5') }}
+            </div>
+        </div>
+        <style>
+            .krl-pagination .pagination { margin-bottom: 0; }
+            .krl-pagination .page-link { background-color: #36415A; border-color: rgba(183, 216, 148, 0.35); color: #E0F8C7; font-weight: 600; }
+            .krl-pagination .page-link:hover { background-color: #B7D894; color: #202734; border-color: #B7D894; }
+            .krl-pagination .page-item.active .page-link { background-color: #B7D894; border-color: #B7D894; color: #202734; }
+            .krl-pagination .page-item.disabled .page-link { background-color: #202734; border-color: rgba(183, 216, 148, 0.15); color: rgba(224, 248, 199, 0.4); }
+        </style>
+    @endif
 @endsection
 
 @push('scripts')

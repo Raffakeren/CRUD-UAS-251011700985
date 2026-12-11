@@ -16,7 +16,7 @@ class PublicController extends Controller
             ->when($awal !== '', fn ($q) => $q->where('stasiun_awal', 'like', "%{$awal}%"))
             ->when($tujuan !== '', fn ($q) => $q->where('stasiun_tujuan', 'like', "%{$tujuan}%"))
             ->orderBy('waktu_keberangkatan')
-            ->get();
+            ->paginate(6)->withQueryString();
 
         $daftarStasiun = Jadwal::pluck('stasiun_awal')
             ->merge(Jadwal::pluck('stasiun_tujuan'))
