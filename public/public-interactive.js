@@ -89,3 +89,25 @@
         });
     });
 });
+
+// Auto-fix gambar broken di cloud server (Wasmer)
+document.addEventListener("DOMContentLoaded", function () {
+    const krlFallbackImages = [
+        "/images/jadwals/krl-bogor.png",
+        "/images/jadwals/krl-rangkas.png",
+        "/images/jadwals/krl-cikarang.png",
+        "/images/jadwals/krl-tangerang.png",
+        "/images/jadwals/krl-tanjungpriok.png",
+        "/images/jadwals/krl-nambo.png"
+    ];
+    document.querySelectorAll("img").forEach((img, index) => {
+        const fixImg = () => {
+            if (!img.dataset.fixed) {
+                img.dataset.fixed = "true";
+                img.src = krlFallbackImages[index % krlFallbackImages.length];
+            }
+        };
+        img.addEventListener("error", fixImg);
+        if (img.complete && img.naturalWidth === 0) fixImg();
+    });
+});
