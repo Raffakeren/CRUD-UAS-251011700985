@@ -1,0 +1,30 @@
+﻿main, .container, .container-fluid {
+    padding-top: 1.5rem !important;
+}
+table.table th, table.table td, table.dataTable th, table.dataTable td {
+    vertical-align: middle !important;
+    padding: 0.75rem 0.65rem !important;
+}
+table.table th:nth-child(1), table.table td:nth-child(1),
+table.table th:nth-child(3), table.table td:nth-child(3),
+table.table th:nth-child(6), table.table td:nth-child(6),
+table.table th:nth-child(7), table.table td:nth-child(7),
+table.table th:nth-child(8), table.table td:nth-child(8),
+table.table th:nth-child(9), table.table td:nth-child(9),
+table.table th:nth-child(10), table.table td:nth-child(10),
+table.table th:nth-child(11), table.table td:nth-child(11) {
+    white-space: nowrap !important;
+}
+table .badge {
+    white-space: nowrap !important;
+    padding: 0.45em 0.75em !important;
+    font-size: 0.78rem !important;
+}
+table td:last-child .btn,
+table td:last-child a,
+table td:last-child button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px !important;
+}
