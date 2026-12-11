@@ -3,7 +3,7 @@
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0" style="color: #B7D894;">Pengaturan Panduan, Tarif & Tentang Kami</h3>
-        <a href="{{ route('jadwals.index') }}" class="btn btn-outline-light btn-sm">Kembali ke Jadwal</a>
+        <a href="{{ url('/admin/jadwals') }}" class="btn btn-outline-light btn-sm">Kembali ke Jadwal</a>
     </div>
     @if(session('success'))
         <div class="alert alert-success fw-semibold">{{ session('success') }}</div>
