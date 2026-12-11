@@ -20,6 +20,7 @@
         @endif
         <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('public-interactive.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon-krl.svg?v=1') }}">
 </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
@@ -279,6 +280,7 @@
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
+
 
 
 

@@ -12,6 +12,7 @@
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('public-interactive.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon-krl.svg?v=1') }}">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-krl sticky-top">
@@ -71,6 +72,7 @@
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>
+
 
 
 
