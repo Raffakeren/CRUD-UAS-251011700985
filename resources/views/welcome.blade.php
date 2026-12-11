@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -19,7 +19,7 @@
             </style>
         @endif
         <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('public-interactive.css') }}">
+    <link rel="stylesheet" href="{{ asset('public-interactive.css?v=6') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon-krl.png?v=2') }}">
 </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
@@ -276,7 +276,7 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
-        <script src="{{ asset('public-interactive.js?v=3') }}"></script>
+        <script src="{{ asset('public-interactive.js?v=6') }}"></script>
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>

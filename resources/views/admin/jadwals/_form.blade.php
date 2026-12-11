@@ -1,4 +1,4 @@
-﻿@php $edit = isset($jadwal); @endphp
+@php $edit = isset($jadwal); @endphp
 
 @if ($errors->any())
     <div class="alert alert-krl-error">

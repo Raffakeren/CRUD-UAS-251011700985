@@ -1,13 +1,23 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
     if (window.location.pathname.startsWith("/admin") || window.location.pathname.startsWith("/login")) return;
 
-    // Hanya ambil kartu jadwal asli (yang mengandung kode perjalanan "KA-" dan TIDAK punya input/form)
     const allCards = Array.from(document.querySelectorAll(".card")).filter(c => {
         if (c.querySelector("form") || c.querySelector("input") || c.querySelector("select")) return false;
         return /KA-\d+/i.test(c.textContent);
     });
 
     if (allCards.length === 0) return;
+
+    // Bungkus kartu jadwal menjadi grid horizontal 2 kolom menyamping
+    const parent = allCards[0].parentElement;
+    const gridWrapper = document.createElement("div");
+    gridWrapper.className = "jadwal-horizontal-grid";
+    parent.insertBefore(gridWrapper, allCards[0]);
+    allCards.forEach(card => {
+        if (card.parentElement !== gridWrapper) {
+            gridWrapper.appendChild(card);
+        }
+    });
 
     const modalHtml = `
     <div class="modal fade" id="detailJadwalModal" tabindex="-1" aria-hidden="true">
@@ -87,27 +97,5 @@
 
             modalEl.show();
         });
-    });
-});
-
-// Auto-fix gambar broken di cloud server (Wasmer)
-document.addEventListener("DOMContentLoaded", function () {
-    const krlFallbackImages = [
-        "/images/jadwals/krl-bogor.png",
-        "/images/jadwals/krl-rangkas.png",
-        "/images/jadwals/krl-cikarang.png",
-        "/images/jadwals/krl-tangerang.png",
-        "/images/jadwals/krl-tanjungpriok.png",
-        "/images/jadwals/krl-nambo.png"
-    ];
-    document.querySelectorAll("img").forEach((img, index) => {
-        const fixImg = () => {
-            if (!img.dataset.fixed) {
-                img.dataset.fixed = "true";
-                img.src = krlFallbackImages[index % krlFallbackImages.length];
-            }
-        };
-        img.addEventListener("error", fixImg);
-        if (img.complete && img.naturalWidth === 0) fixImg();
     });
 });

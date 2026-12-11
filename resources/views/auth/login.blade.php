@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
                 @if(request()->is('admin*')) @section('title', 'Login Admin') @endif
 
 @section('content')

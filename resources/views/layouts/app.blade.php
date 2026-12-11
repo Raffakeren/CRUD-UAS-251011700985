@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
@@ -11,7 +11,7 @@
     @include('layouts._style')
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('public-interactive.css') }}">
+    <link rel="stylesheet" href="{{ asset('public-interactive.css?v=6') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon-krl.png?v=2') }}">
 </head>
 <body>
@@ -68,7 +68,7 @@
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 @stack('scripts')
-    <script src="{{ asset('public-interactive.js?v=3') }}"></script>
+    <script src="{{ asset('public-interactive.js?v=6') }}"></script>
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>

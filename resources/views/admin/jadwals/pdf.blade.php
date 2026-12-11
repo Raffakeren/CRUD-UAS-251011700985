@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -22,7 +22,7 @@
         .page:after { content: counter(page); }
     </style>
     <link rel="stylesheet" href="{{ asset('fix-admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('public-interactive.css') }}">
+    <link rel="stylesheet" href="{{ asset('public-interactive.css?v=6') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon-krl.png?v=2') }}">
 </head>
 <body>
@@ -88,7 +88,7 @@
         @endforelse
     </tbody>
 </table>
-    <script src="{{ asset('public-interactive.js?v=3') }}"></script>
+    <script src="{{ asset('public-interactive.js?v=6') }}"></script>
     <script src="{{ asset('fix-krl-images.js?v=5') }}"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     :root { --navy:#202734; --slate:#36415A; --sage:#B7D894; --mint:#E0F8C7; --line:rgba(183,216,148,.25); --coral:#F28B82; }
     body { --bs-body-bg:var(--navy); --bs-body-color:var(--mint); --bs-body-color-rgb:224,248,199;
            --bs-secondary-color:rgba(224,248,199,.68); --bs-border-color:var(--line);
